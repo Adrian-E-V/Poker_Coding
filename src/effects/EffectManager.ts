@@ -158,7 +158,7 @@ export class EffectManager {
   }
 
   private getComboConfig() {
-    const cfg = vscode.workspace.getConfiguration('ridiculousCoding');
+    const cfg = vscode.workspace.getConfiguration('pokerCoding');
     const maxTrail = Math.max(0, cfg.get<number>('combo.maxTrail', 5));
     const blipMs = Math.max(0, cfg.get<number>('combo.ttl.blipMs', 400));
     const boomMs = Math.max(0, cfg.get<number>('combo.ttl.boomMs', 650));
@@ -503,7 +503,7 @@ export class EffectManager {
   private shake(editor: vscode.TextEditor, extendMs: number) {
     const state = this.getEditorState(editor);
     const now = Date.now();
-    const cfg = vscode.workspace.getConfiguration('ridiculousCoding');
+    const cfg = vscode.workspace.getConfiguration('pokerCoding');
     const decayMs = Math.max(20, cfg.get<number>('shakeDecayMs', 120));
     const maxExtend = Math.max(extendMs, decayMs);
     // Track when this shake sequence started so the cap is anchored to the start,

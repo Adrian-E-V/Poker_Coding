@@ -10,7 +10,7 @@ type NativeHelperStartResult = {
 };
 
 export class NativeHelperBackend implements vscode.Disposable {
-    private readonly output = vscode.window.createOutputChannel("Ridiculous Coding Audio");
+    private readonly output = vscode.window.createOutputChannel("pokerCoding Audio");
     private process?: ChildProcessWithoutNullStreams;
     private startResult: NativeHelperStartResult = { ok: false, reason: "Helper not started." };
 
@@ -108,7 +108,7 @@ export class NativeHelperBackend implements vscode.Disposable {
             return undefined;
         }
 
-        const executable = process.platform === "win32" ? "ridiculous-audio-helper.exe" : "ridiculous-audio-helper";
+        const executable = process.platform === "win32" ? "poker-audio-helper.exe" : "poker-audio-helper";
         return path.join(this.context.extensionPath, "bin", "audio-helper", platformTarget, executable);
     }
 

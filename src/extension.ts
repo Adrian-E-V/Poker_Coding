@@ -6,7 +6,7 @@ import { PanelViewProvider } from "./view/PanelViewProvider";
 import { HostSoundEvent, PanelMessageFromExt, Settings } from "./types";
 
 export function activate(context: vscode.ExtensionContext) {
-  const cfg = vscode.workspace.getConfiguration("ridiculousCoding");
+  const cfg = vscode.workspace.getConfiguration("pokerCoding");
   let settings: Settings = {
     explosions: cfg.get("explosions", true),
     blips: cfg.get("blips", true),
@@ -38,7 +38,7 @@ export function activate(context: vscode.ExtensionContext) {
 
   // Status bar
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-  status.command = "ridiculousCoding.showPanel";
+  status.command = "pokerCoding.showPanel";
   context.subscriptions.push(status);
 
   function updateStatus() {
@@ -48,7 +48,7 @@ export function activate(context: vscode.ExtensionContext) {
     }
     const prog = xp.progress;
     status.text = `$(rocket) RC Lv ${xp.level} — ${prog.current}/${prog.max} XP`;
-    status.tooltip = `Ridiculous Coding\nLevel ${xp.level}\n${prog.current}/${prog.max} XP`;
+    status.tooltip = `Poker Coding\nLevel ${xp.level}\n${prog.current}/${prog.max} XP`;
     status.show();
   }
   updateStatus();
@@ -56,8 +56,8 @@ export function activate(context: vscode.ExtensionContext) {
 
   // Commands
   context.subscriptions.push(
-    vscode.commands.registerCommand("ridiculousCoding.showPanel", () => panelProvider.reveal()),
-    vscode.commands.registerCommand("ridiculousCoding.resetXp", () => {
+    vscode.commands.registerCommand("pokerCoding.showPanel", () => panelProvider.reveal()),
+    vscode.commands.registerCommand("pokerCoding.resetXp", () => {
       xp.reset();
       pushState();
       updateStatus();
@@ -66,17 +66,17 @@ export function activate(context: vscode.ExtensionContext) {
         post({ type: "fireworks", enabled: false });
       }
     }),
-    vscode.commands.registerCommand("ridiculousCoding.toggleExplosions", () => toggle("explosions")),
-    vscode.commands.registerCommand("ridiculousCoding.toggleBlips", () => toggle("blips")),
-    vscode.commands.registerCommand("ridiculousCoding.toggleChars", () => toggle("chars")),
-    vscode.commands.registerCommand("ridiculousCoding.toggleShake", () => toggle("shake")),
-    vscode.commands.registerCommand("ridiculousCoding.toggleSound", () => toggle("sound")),
-    vscode.commands.registerCommand("ridiculousCoding.testFireworks", () => {
+    vscode.commands.registerCommand("pokerCoding.toggleExplosions", () => toggle("explosions")),
+    vscode.commands.registerCommand("pokerCoding.toggleBlips", () => toggle("blips")),
+    vscode.commands.registerCommand("pokerCoding.toggleChars", () => toggle("chars")),
+    vscode.commands.registerCommand("pokerCoding.toggleShake", () => toggle("shake")),
+    vscode.commands.registerCommand("pokerCoding.toggleSound", () => toggle("sound")),
+    vscode.commands.registerCommand("pokerCoding.testFireworks", () => {
       playSound({ type: "fireworks" }, settings.sound && !settings.reducedEffects);
       post({ type: "fireworks", enabled: false });
     }),
-    vscode.commands.registerCommand("ridiculousCoding.toggleFireworks", () => toggle("fireworks")),
-    vscode.commands.registerCommand("ridiculousCoding.toggleReducedEffects", () => toggle("reducedEffects"))
+    vscode.commands.registerCommand("pokerCoding.toggleFireworks", () => toggle("fireworks")),
+    vscode.commands.registerCommand("pokerCoding.toggleReducedEffects", () => toggle("reducedEffects"))
   );
 
   function toggle<K extends keyof Settings>(key: K) {
@@ -94,7 +94,7 @@ export function activate(context: vscode.ExtensionContext) {
     };
     const configKey = map[key];
     if (!configKey) return;
-    const cfg = vscode.workspace.getConfiguration("ridiculousCoding");
+    const cfg = vscode.workspace.getConfiguration("pokerCoding");
     const newVal = !(settings[key] as any as boolean);
     cfg.update(configKey, newVal, true);
   }
@@ -102,8 +102,8 @@ export function activate(context: vscode.ExtensionContext) {
   // React to configuration changes
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration(e => {
-      if (!e.affectsConfiguration("ridiculousCoding")) return;
-      const cfg = vscode.workspace.getConfiguration("ridiculousCoding");
+      if (!e.affectsConfiguration("pokerCoding")) return;
+      const cfg = vscode.workspace.getConfiguration("pokerCoding");
       const oldReducedEffects = settings.reducedEffects;
       settings = {
         explosions: cfg.get("explosions", true),
@@ -246,7 +246,7 @@ export function activate(context: vscode.ExtensionContext) {
       // Show a notification instead of forcibly revealing the panel, to avoid
       // any focus disruption (e.g. when Copilot Chat has focus).
       vscode.window.showInformationMessage(
-        "Ridiculous Coding: click the RC panel in the Explorer sidebar to enable sound.",
+        "Poker Coding: click the RC panel in the Explorer sidebar to enable sound.",
         "Open Panel"
       ).then(choice => {
         if (choice === "Open Panel") {

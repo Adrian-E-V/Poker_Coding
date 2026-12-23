@@ -2,7 +2,7 @@ import * as vscode from "vscode";
 import { AudioBackendState, PanelMessageFromExt, PanelMessageToExt, Settings } from "../types";
 
 export class PanelViewProvider implements vscode.WebviewViewProvider {
-  public static readonly viewType = "ridiculousCoding.panel";
+  public static readonly viewType = "pokerCoding.panel";
 
   private _view?: vscode.WebviewView;
   private context: vscode.ExtensionContext;
@@ -44,10 +44,10 @@ export class PanelViewProvider implements vscode.WebviewViewProvider {
           this.updateSetting(msg.key, msg.value);
           break;
         case "resetXp":
-          vscode.commands.executeCommand("ridiculousCoding.resetXp");
+          vscode.commands.executeCommand("pokerCoding.resetXp");
           break;
         case "testFireworks":
-          vscode.commands.executeCommand("ridiculousCoding.testFireworks");
+          vscode.commands.executeCommand("pokerCoding.testFireworks");
           break;
         case "requestState":
           this.post({
@@ -83,7 +83,7 @@ export class PanelViewProvider implements vscode.WebviewViewProvider {
   }
 
   private getSettings(): Settings {
-    const cfg = vscode.workspace.getConfiguration("ridiculousCoding");
+    const cfg = vscode.workspace.getConfiguration("pokerCoding");
     return {
       explosions: cfg.get("explosions", true),
       blips: cfg.get("blips", true),
@@ -117,7 +117,7 @@ export class PanelViewProvider implements vscode.WebviewViewProvider {
     };
     const configKey = map[key];
     if (!configKey) return;
-    await vscode.workspace.getConfiguration("ridiculousCoding").update(configKey, value, true);
+    await vscode.workspace.getConfiguration("pokerCoding").update(configKey, value, true);
   }
 
   private getHtml(webview: vscode.Webview): string {
@@ -139,14 +139,14 @@ export class PanelViewProvider implements vscode.WebviewViewProvider {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src ${webview.cspSource} blob: data:; media-src ${webview.cspSource}; connect-src ${webview.cspSource}; style-src ${webview.cspSource} 'unsafe-inline'; script-src 'nonce-${nonce}';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="${cssUri}" rel="stylesheet">
-<title>Ridiculous Coding</title>
+<title>Poker Coding</title>
 </head>
 <body>
   <div class="container">
     <header class="header">
-      <img class="logo" src="${logoUri}" alt="Ridiculous Coding" />
+      <img class="logo" src="${logoUri}" alt="Poker Coding" />
       <div class="title">
-        <h1>Ridiculous Coding</h1>
+        <h1>Poker Coding</h1>
         <p class="subtitle">Blips, booms, fireworks, XP and levels ✨</p>
       </div>
     </header>

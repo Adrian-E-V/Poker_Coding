@@ -1,13 +1,13 @@
 {
-  "name": "ridiculous-coding",
-  "displayName": "Ridiculous Coding",
-  "description": "Make your coding experience 1000x more ridiculous in VS Code: blips, booms, fireworks, XP and levels. Inspired by the Godot Rediculous Coding plugin by jotson.",
-  "version": "0.0.5",
-  "publisher": "Merenut",
+  "name": "poker-coding",
+  "displayName": "Poker Coding",
+  "description": "Insert satisfying noises into your coding experience. Inspired by the video game Balatro.",
+  "version": "0.0.1",
+  "publisher": "Adrian-E-V",
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/merenut/RediculousCoding.git"
+    "url": "https://github.com/Adrian-E-V/Poker_Coding"
   },
   "license": "MIT",
   "engines": {
@@ -25,48 +25,48 @@
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
-      "title": "Ridiculous Coding",
+      "title": "Poker Coding",
       "properties": {
-        "ridiculousCoding.explosions": {
+        "pokerCoding.explosions": {
           "type": "boolean",
           "default": true,
           "description": "Show 'boom' effects when deleting."
         },
-        "ridiculousCoding.blips": {
+        "pokerCoding.blips": {
           "type": "boolean",
           "default": true,
           "description": "Show 'blip' effects when typing and newline animation."
         },
-        "ridiculousCoding.chars": {
+        "pokerCoding.chars": {
           "type": "boolean",
           "default": true,
           "description": "Overlay the last key/character label with the effects."
         },
-        "ridiculousCoding.shake": {
+        "pokerCoding.shake": {
           "type": "boolean",
           "default": true,
           "description": "Approximate editor 'shake' by jittering effect decorations."
         },
-        "ridiculousCoding.shakeAmplitude": {
+        "pokerCoding.shakeAmplitude": {
           "type": "number",
           "default": 6,
           "minimum": 0,
           "maximum": 32,
           "description": "Shake amplitude in pixels (uniform in all directions)."
         },
-        "ridiculousCoding.shakeDecayMs": {
+        "pokerCoding.shakeDecayMs": {
           "type": "number",
           "default": 120,
           "minimum": 20,
           "maximum": 2000,
           "description": "How long (ms) shake continues after the last keypress."
         },
-        "ridiculousCoding.sound": {
+        "pokerCoding.sound": {
           "type": "boolean",
           "default": true,
           "description": "Play sounds for blips, booms, and fireworks. Native/helper audio is intended for local desktop VS Code sessions only."
         },
-        "ridiculousCoding.soundBackend": {
+        "pokerCoding.soundBackend": {
           "type": "string",
           "enum": [
             "auto",
@@ -76,64 +76,64 @@
           "default": "auto",
           "markdownDescription": "Select the audio backend. `nativeHelper` is intended for local desktop VS Code sessions only and falls back to webview audio when the bundled helper is unavailable."
         },
-        "ridiculousCoding.fireworks": {
+        "pokerCoding.fireworks": {
           "type": "boolean",
           "default": true,
           "description": "Celebrate level-ups with fireworks in the panel."
         },
-        "ridiculousCoding.leveling.baseXp": {
+        "pokerCoding.leveling.baseXp": {
           "type": "number",
           "default": 50,
           "minimum": 10,
           "description": "Base XP used in the level-up curve (original plugin uses 50)."
         },
-        "ridiculousCoding.enableStatusBar": {
+        "pokerCoding.enableStatusBar": {
           "type": "boolean",
           "default": true,
           "description": "Show XP/Level in the status bar."
         },
-        "ridiculousCoding.reducedEffects": {
+        "pokerCoding.reducedEffects": {
           "type": "boolean",
           "default": false,
           "description": "Reduce visual and sound effects for accessibility. When enabled, disables most animations and sounds."
         },
-        "ridiculousCoding.combo.maxTrail": {
+        "pokerCoding.combo.maxTrail": {
           "type": "number",
           "default": 5,
           "minimum": 0,
           "description": "Maximum number of trailing decorations to keep per effect type."
         },
-        "ridiculousCoding.combo.ttl.blipMs": {
+        "pokerCoding.combo.ttl.blipMs": {
           "type": "number",
           "default": 400,
           "minimum": 0,
           "description": "Lifetime (ms) of a blip trail decoration."
         },
-        "ridiculousCoding.combo.ttl.boomMs": {
+        "pokerCoding.combo.ttl.boomMs": {
           "type": "number",
           "default": 650,
           "minimum": 0,
           "description": "Lifetime (ms) of a boom trail decoration."
         },
-        "ridiculousCoding.combo.ttl.newlineMs": {
+        "pokerCoding.combo.ttl.newlineMs": {
           "type": "number",
           "default": 350,
           "minimum": 0,
           "description": "Lifetime (ms) of a newline trail decoration."
         },
-        "ridiculousCoding.combo.anim.frameMs": {
+        "pokerCoding.combo.anim.frameMs": {
           "type": "number",
           "default": 50,
           "minimum": 10,
           "description": "Animation frame interval in milliseconds for trail updates."
         },
-        "ridiculousCoding.combo.anim.floatEm": {
+        "pokerCoding.combo.anim.floatEm": {
           "type": "number",
           "default": 0.7,
           "minimum": 0,
           "description": "Additional vertical float distance (in em) over lifetime."
         },
-        "ridiculousCoding.combo.anim.scaleAdd": {
+        "pokerCoding.combo.anim.scaleAdd": {
           "type": "number",
           "default": 0.6,
           "minimum": 0,
@@ -144,8 +144,8 @@
     "views": {
       "explorer": [
         {
-          "id": "ridiculousCoding.panel",
-          "name": "Ridiculous Coding",
+          "id": "pokerCoding.panel",
+          "name": "Poker Coding",
           "type": "webview",
           "icon": "media/icons/icon.svg"
         }
@@ -153,40 +153,40 @@
     },
     "commands": [
       {
-        "command": "ridiculousCoding.showPanel",
-        "title": "Ridiculous Coding: Show Panel"
+        "command": "pokerCoding.showPanel",
+        "title": "Poker Coding: Show Panel"
       },
       {
-        "command": "ridiculousCoding.resetXp",
-        "title": "Ridiculous Coding: Reset XP"
+        "command": "pokerCoding.resetXp",
+        "title": "Poker Coding: Reset XP"
       },
       {
-        "command": "ridiculousCoding.toggleExplosions",
-        "title": "Ridiculous Coding: Toggle Explosions"
+        "command": "pokerCoding.toggleExplosions",
+        "title": "Poker Coding: Toggle Explosions"
       },
       {
-        "command": "ridiculousCoding.toggleBlips",
-        "title": "Ridiculous Coding: Toggle Blips"
+        "command": "pokerCoding.toggleBlips",
+        "title": "Poker Coding: Toggle Blips"
       },
       {
-        "command": "ridiculousCoding.toggleChars",
-        "title": "Ridiculous Coding: Toggle Char Labels"
+        "command": "pokerCoding.toggleChars",
+        "title": "Poker Coding: Toggle Char Labels"
       },
       {
-        "command": "ridiculousCoding.toggleShake",
-        "title": "Ridiculous Coding: Toggle Shake"
+        "command": "pokerCoding.toggleShake",
+        "title": "Poker Coding: Toggle Shake"
       },
       {
-        "command": "ridiculousCoding.toggleSound",
-        "title": "Ridiculous Coding: Toggle Sound"
+        "command": "pokerCoding.toggleSound",
+        "title": "Poker Coding: Toggle Sound"
       },
       {
-        "command": "ridiculousCoding.toggleFireworks",
-        "title": "Ridiculous Coding: Toggle Fireworks"
+        "command": "pokerCoding.toggleFireworks",
+        "title": "Poker Coding: Toggle Fireworks"
       },
       {
-        "command": "ridiculousCoding.toggleReducedEffects",
-        "title": "Ridiculous Coding: Toggle Reduced Effects"
+        "command": "pokerCoding.toggleReducedEffects",
+        "title": "Poker Coding: Toggle Reduced Effects"
       }
     ]
   },

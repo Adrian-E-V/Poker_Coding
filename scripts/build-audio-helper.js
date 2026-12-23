@@ -51,7 +51,7 @@ if (cargo.status !== 0) {
     process.exit(cargo.status ?? 1);
 }
 
-const executableName = target.startsWith("win32-") ? "ridiculous-audio-helper.exe" : "ridiculous-audio-helper";
+const executableName = target.startsWith("win32-") ? "poker-audio-helper.exe" : "poker-audio-helper";
 const source = rustTarget
     ? path.join(helperRoot, "target", rustTarget, "release", executableName)
     : path.join(helperRoot, "target", "release", executableName);
